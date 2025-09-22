@@ -79,6 +79,10 @@ public class Main {
         String seasonName = "";
         String monthName = "";
 
+        if (monthNumber > 12 || monthNumber < 0) {
+            System.out.println("Такой месяц еще не существует =(");
+            return;
+        }
         switch (monthNumber) {
             case 12:
                 monthName = "Декабрь";
