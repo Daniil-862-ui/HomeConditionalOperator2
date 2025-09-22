@@ -4,7 +4,7 @@ public class Main {
     public static void main(String[] args) {
         //Задача 1
         System.out.println("Задача 1:");
-        int clientOS = 0;
+        int clientOS = 1;
         if (clientOS == 0) {
             System.out.println("Установите версию приложения для iOS по ссылке");
         } else if (clientOS == 1) {
@@ -17,22 +17,24 @@ public class Main {
         System.out.println("--------------------");
         System.out.println("Задача 2:");
         int clientDeviceYear = 2005;
-        if (clientOS == 0 && clientDeviceYear < 2015) {
-            System.out.println("Установите облегченную версию приложения для iOS по ссылке");
+        String operationSystem = "iOS";
+        if (clientOS != 0 && clientOS != 1){
+            operationSystem = "Для вашей OS, к сожалению, приложение еще не разработанно";
+            System.out.println(operationSystem);
+            return;
         } else if (clientOS == 0) {
-            System.out.println("Установите версию приложения для iOS по ссылке");
-        } else if (clientOS == 1 && clientDeviceYear < 2015) {
-            System.out.println("Установите облегченную версию приложения для Android по ссылке");
-        } else if (clientOS == 1) {
-            System.out.println("Установите версию приложения для Android по ссылке");
-        } else {
-            System.out.println("Для вашей OS, к сожалению, приложение еще не разработанно");
+            operationSystem = "iOS";
+        } else if (clientOS == 1){
+            operationSystem = "Android";
+        }
+        if (clientDeviceYear < 2015) {
+            System.out.println("Установите облегченную версию " + operationSystem);
         }
 
         //Задача 3
         System.out.println("--------------------");
         System.out.println("Задача 3:");
-        int year = 20001;
+        int year = 14000;
         if (year <= 1584) {
             System.out.println("Год должен быть больше 1584");
             return;
@@ -60,12 +62,12 @@ public class Main {
         int deliveryDays = 1;
         if (deliveryDistance >= 0 && deliveryDistance <= 20) {
             System.out.println("Доставка в пределах 20 км занимает: " + deliveryDays + " день");
-        } else if (deliveryDistance > 20 && deliveryDistance < 60) {
+        } else if (deliveryDistance < 60) {
             deliveryDays += 1;
             System.out.println("Доставка в пределах от 20 км до 60 км км занимает: " + deliveryDays + " дня");
-        } else if (deliveryDistance >= 60 && deliveryDistance <= 100) {
+        } else if (deliveryDistance < 100) {
             deliveryDays += 2;
-            System.out.println("Доставка в пределах 20 км занимает: " + deliveryDays + " дня");
+            System.out.println("Доставка в пределах от 60 до 100 км занимает: " + deliveryDays + " дня");
         } else if (deliveryDistance >= 100) {
             System.out.println("Свыше 100 км доставки нет!");
         } else {
@@ -75,7 +77,7 @@ public class Main {
         //Задача 5
         System.out.println("--------------------");
         System.out.println("Задача 5:");
-        int monthNumber = 12;
+        int monthNumber = 13;
         String seasonName = "";
         String monthName = "";
 
